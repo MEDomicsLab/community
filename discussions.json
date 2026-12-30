@@ -13,6 +13,14 @@
         "MahdiAll99",
         "simonprovost"
       ]
+    },
+    "medfl_reviews": {
+      "category": "medfl-reviews",
+      "project": "MEDfl",
+      "maintainers": [
+        "ouaelesi",
+        "simonprovost"
+      ]
     }
   },
   "excluded_discussions": [

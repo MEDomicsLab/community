@@ -1,0 +1,497 @@
+title: "[MEDfl review] Automatic name detection (do not edit)"
+labels: [proof-of-concept, medfl, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ![MEDfl Proof of Concept Review](https://github.com/MEDomicsLab/community/blob/main/assets/discussions/proof-of-concept/medfl-reviews/medfl-review.png?raw=true)
+
+        Allo! ⚜️ Thanks for trying [Getting Started](https://medomicslab.gitbook.io/medfl-app-docs/medfl-pocs/getting-started-poc). One review covers both modes. Simulation alone is welcome.
+
+        Rate each step you tried. If you got stuck, rate that step and tell us the last action you took. Choose **Not attempted** for the rest.
+
+        Paste screenshots or short log excerpts beside the relevant step. Remove personal details, private paths, addresses and credentials first.
+  - type: input
+    id: round
+    attributes:
+      label: "Study round"
+      value: "Getting Started · HOMR"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ### Versions and environment
+  - type: input
+    id: app_version
+    attributes:
+      label: "MEDfl-app version"
+      placeholder: "e.g. 1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: operating_system
+    attributes:
+      label: "Operating system"
+      description: "Select all systems used across both computers."
+      multiple: true
+      options:
+        - "macOS"
+        - "Windows"
+        - "Linux"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: "Operating system version (optional)"
+      placeholder: "e.g. Windows 11 23H2, macOS 15.1, Ubuntu 24.04"
+    validations:
+      required: false
+  - type: input
+    id: ram
+    attributes:
+      label: "RAM (optional)"
+      placeholder: "e.g. 16 GB"
+    validations:
+      required: false
+  - type: input
+    id: cpu
+    attributes:
+      label: "CPU (optional)"
+    validations:
+      required: false
+  - type: input
+    id: pkg_version
+    attributes:
+      label: "MEDfl-pkg version (optional)"
+      description: "Only if you tested the package directly."
+    validations:
+      required: false
+  - type: input
+    id: python_version
+    attributes:
+      label: "Python version (optional)"
+      description: "Only if you tested the package directly."
+    validations:
+      required: false
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: "Dataset used"
+      multiple: false
+      options:
+        - "Getting Started · HOMR (four CSV files)"
+        - "Other dataset"
+        - "Could not download the dataset"
+    validations:
+      required: true
+  - type: dropdown
+    id: modes
+    attributes:
+      label: "Modes attempted"
+      options:
+        - "Simulation only"
+        - "Real-world only"
+        - "Both"
+        - "Blocked before choosing a mode"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ### 1. Installation
+
+        Install MEDfl and open the app for the first time.
+
+        [Guide for this step ↗](https://medomicslab.gitbook.io/medfl-app-docs/quick-start/installing-the-medfl-app)
+  - type: dropdown
+    id: installation_difficulty
+    attributes:
+      label: "Installation difficulty"
+      description: "Rate the effort needed to complete this step. If you tried but got blocked, rate your experience and explain where you stopped below."
+      multiple: false
+      options:
+        - "1 - Very easy"
+        - "2 - Easy"
+        - "3 - Moderate"
+        - "4 - Difficult"
+        - "5 - Very difficult"
+        - "Not attempted"
+    validations:
+      required: true
+  - type: textarea
+    id: installation_feedback
+    attributes:
+      label: "Installation feedback"
+      description: "Explain your rating. What worked, what was confusing, and where did you stop if you could not finish? Leave blank if you did not attempt this step."
+  - type: textarea
+    id: installation_ui_ux
+    attributes:
+      label: "Installation UI and UX (optional)"
+      description: "Setup progress, dependencies and first-launch messages."
+      placeholder: |
+        UI (labels, layout, controls, or plots):
+
+        UX (navigation, instructions, progress, or recovery from an error):
+    validations:
+      required: false
+  - type: textarea
+    id: installation_bugs
+    attributes:
+      label: "Installation bug reports"
+      description: "Issue link(s), if any."
+  - type: markdown
+    attributes:
+      value: |
+        ### 2. Workspace and dataset download
+
+        Open a workspace and check that the four HOMR files appear in Dataset.
+
+        [Guide for this step ↗](https://medomicslab.gitbook.io/medfl-app-docs/medfl-pocs/getting-started-poc)
+  - type: dropdown
+    id: dataset_difficulty
+    attributes:
+      label: "Workspace and dataset download difficulty"
+      description: "Rate the effort needed to complete this step. If you tried but got blocked, rate your experience and explain where you stopped below."
+      multiple: false
+      options:
+        - "1 - Very easy"
+        - "2 - Easy"
+        - "3 - Moderate"
+        - "4 - Difficult"
+        - "5 - Very difficult"
+        - "Not attempted"
+    validations:
+      required: true
+  - type: textarea
+    id: dataset_feedback
+    attributes:
+      label: "Workspace and dataset download feedback"
+      description: "Explain your rating. What worked, what was confusing, and where did you stop if you could not finish? Leave blank if you did not attempt this step."
+  - type: textarea
+    id: dataset_ui_ux
+    attributes:
+      label: "Workspace and dataset download UI and UX (optional)"
+      description: "Folder names, file selection and the target column."
+      placeholder: |
+        UI (labels, layout, controls, or plots):
+
+        UX (navigation, instructions, progress, or recovery from an error):
+    validations:
+      required: false
+  - type: textarea
+    id: dataset_bugs
+    attributes:
+      label: "Workspace and dataset download bug reports"
+      description: "Issue link(s), if any."
+  - type: markdown
+    attributes:
+      value: |
+        ### 3. Simulation scene
+
+        Pair the files, connect two clients and configure XGBoost. Do the same settings appear when you reopen the scene?
+
+        [Guide for this step ↗](https://medomicslab.gitbook.io/medfl-app-docs/medfl-pocs/getting-started-poc/simulation)
+  - type: dropdown
+    id: scene_difficulty
+    attributes:
+      label: "Simulation scene difficulty"
+      description: "Rate the effort needed to complete this step. If you tried but got blocked, rate your experience and explain where you stopped below."
+      multiple: false
+      options:
+        - "1 - Very easy"
+        - "2 - Easy"
+        - "3 - Moderate"
+        - "4 - Difficult"
+        - "5 - Very difficult"
+        - "Not attempted"
+    validations:
+      required: true
+  - type: textarea
+    id: scene_feedback
+    attributes:
+      label: "Simulation scene feedback"
+      description: "Explain your rating. What worked, what was confusing, and where did you stop if you could not finish? Leave blank if you did not attempt this step."
+  - type: textarea
+    id: scene_ui_ux
+    attributes:
+      label: "Simulation scene UI and UX (optional)"
+      description: "Node labels, connections and the run preview."
+      placeholder: |
+        UI (labels, layout, controls, or plots):
+
+        UX (navigation, instructions, progress, or recovery from an error):
+    validations:
+      required: false
+  - type: textarea
+    id: scene_bugs
+    attributes:
+      label: "Simulation scene bug reports"
+      description: "Issue link(s), if any."
+  - type: markdown
+    attributes:
+      value: |
+        ### 4. Simulation run
+
+        Select a database and run five rounds. Include any workarounds you needed.
+
+        [Guide for this step ↗](https://medomicslab.gitbook.io/medfl-app-docs/medfl-pocs/getting-started-poc/simulation)
+  - type: dropdown
+    id: run_difficulty
+    attributes:
+      label: "Simulation run difficulty"
+      description: "Rate the effort needed to complete this step. If you tried but got blocked, rate your experience and explain where you stopped below."
+      multiple: false
+      options:
+        - "1 - Very easy"
+        - "2 - Easy"
+        - "3 - Moderate"
+        - "4 - Difficult"
+        - "5 - Very difficult"
+        - "Not attempted"
+    validations:
+      required: true
+  - type: textarea
+    id: run_feedback
+    attributes:
+      label: "Simulation run feedback"
+      description: "Explain your rating. What worked, what was confusing, and where did you stop if you could not finish? Leave blank if you did not attempt this step."
+  - type: textarea
+    id: run_ui_ux
+    attributes:
+      label: "Simulation run UI and UX (optional)"
+      description: "Database selection, progress and errors."
+      placeholder: |
+        UI (labels, layout, controls, or plots):
+
+        UX (navigation, instructions, progress, or recovery from an error):
+    validations:
+      required: false
+  - type: textarea
+    id: run_bugs
+    attributes:
+      label: "Simulation run bug reports"
+      description: "Issue link(s), if any."
+  - type: markdown
+    attributes:
+      value: |
+        ### 5. Simulation results
+
+        Inspect the threshold, SHAP and client scores. Can you reopen your results and find the saved model?
+
+        [Guide for this step ↗](https://medomicslab.gitbook.io/medfl-app-docs/medfl-pocs/getting-started-poc/simulation)
+  - type: dropdown
+    id: results_difficulty
+    attributes:
+      label: "Simulation results difficulty"
+      description: "Rate the effort needed to complete this step. If you tried but got blocked, rate your experience and explain where you stopped below."
+      multiple: false
+      options:
+        - "1 - Very easy"
+        - "2 - Easy"
+        - "3 - Moderate"
+        - "4 - Difficult"
+        - "5 - Very difficult"
+        - "Not attempted"
+    validations:
+      required: true
+  - type: textarea
+    id: results_feedback
+    attributes:
+      label: "Simulation results feedback"
+      description: "Explain your rating. What worked, what was confusing, and where did you stop if you could not finish? Leave blank if you did not attempt this step."
+  - type: textarea
+    id: results_ui_ux
+    attributes:
+      label: "Simulation results UI and UX (optional)"
+      description: "Charts, labels and saved files."
+      placeholder: |
+        UI (labels, layout, controls, or plots):
+
+        UX (navigation, instructions, progress, or recovery from an error):
+    validations:
+      required: false
+  - type: textarea
+    id: results_bugs
+    attributes:
+      label: "Simulation results bug reports"
+      description: "Issue link(s), if any."
+  - type: markdown
+    attributes:
+      value: |
+        ### 6. Real-world connection
+
+        Which computer did you use? Could both clients join? Leave out addresses and keys.
+
+        [Guide for this step ↗](https://medomicslab.gitbook.io/medfl-app-docs/medfl-pocs/getting-started-poc/real-world)
+  - type: dropdown
+    id: sites_difficulty
+    attributes:
+      label: "Real-world connection difficulty"
+      description: "Rate the effort needed to complete this step. If you tried but got blocked, rate your experience and explain where you stopped below."
+      multiple: false
+      options:
+        - "1 - Very easy"
+        - "2 - Easy"
+        - "3 - Moderate"
+        - "4 - Difficult"
+        - "5 - Very difficult"
+        - "Not attempted"
+    validations:
+      required: true
+  - type: textarea
+    id: sites_feedback
+    attributes:
+      label: "Real-world connection feedback"
+      description: "Explain your rating. What worked, what was confusing, and where did you stop if you could not finish? Leave blank if you did not attempt this step."
+  - type: textarea
+    id: sites_ui_ux
+    attributes:
+      label: "Real-world connection UI and UX (optional)"
+      description: "Site setup, connection status and joining a session."
+      placeholder: |
+        UI (labels, layout, controls, or plots):
+
+        UX (navigation, instructions, progress, or recovery from an error):
+    validations:
+      required: false
+  - type: textarea
+    id: sites_bugs
+    attributes:
+      label: "Real-world connection bug reports"
+      description: "Issue link(s), if any."
+  - type: markdown
+    attributes:
+      value: |
+        ### 7. Real-world run and results
+
+        Did both clients finish? What differed from Simulation, if you tried both?
+
+        [Guide for this step ↗](https://medomicslab.gitbook.io/medfl-app-docs/medfl-pocs/getting-started-poc/real-world)
+  - type: dropdown
+    id: live_difficulty
+    attributes:
+      label: "Real-world run and results difficulty"
+      description: "Rate the effort needed to complete this step. If you tried but got blocked, rate your experience and explain where you stopped below."
+      multiple: false
+      options:
+        - "1 - Very easy"
+        - "2 - Easy"
+        - "3 - Moderate"
+        - "4 - Difficult"
+        - "5 - Very difficult"
+        - "Not attempted"
+    validations:
+      required: true
+  - type: textarea
+    id: live_feedback
+    attributes:
+      label: "Real-world run and results feedback"
+      description: "Explain your rating. What worked, what was confusing, and where did you stop if you could not finish? Leave blank if you did not attempt this step."
+  - type: textarea
+    id: live_ui_ux
+    attributes:
+      label: "Real-world run and results UI and UX (optional)"
+      description: "Monitoring clients, reading results and reconnecting."
+      placeholder: |
+        UI (labels, layout, controls, or plots):
+
+        UX (navigation, instructions, progress, or recovery from an error):
+    validations:
+      required: false
+  - type: textarea
+    id: live_bugs
+    attributes:
+      label: "Real-world run and results bug reports"
+      description: "Issue link(s), if any."
+  - type: markdown
+    attributes:
+      value: |
+        ### MEDfl-app documentation
+
+        [MEDfl-app documentation ↗](https://medomicslab.gitbook.io/medfl-app-docs)
+  - type: dropdown
+    id: app_docs_clarity
+    attributes:
+      label: "MEDfl-app documentation clarity"
+      description: "How clear was the documentation? Choose **Did not use** if you did not read it."
+      multiple: false
+      options:
+        - "1 - Very clear"
+        - "2 - Clear"
+        - "3 - Somewhat clear"
+        - "4 - Unclear"
+        - "5 - Very unclear"
+        - "Did not use"
+    validations:
+      required: true
+  - type: dropdown
+    id: app_docs_completeness
+    attributes:
+      label: "MEDfl-app documentation completeness (optional)"
+      description: "Did it have the information you needed?"
+      multiple: false
+      options:
+        - "Yes, everything I needed"
+        - "Mostly, with a few gaps"
+        - "No, important information was missing"
+    validations:
+      required: false
+  - type: textarea
+    id: app_docs_comments
+    attributes:
+      label: "MEDfl-app documentation comments and suggestions (optional)"
+      description: "What was missing, unclear, outdated or did not match the app? Include page links where possible."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ### MEDfl-pkg documentation
+
+        [MEDfl-pkg documentation ↗](https://medfl.readthedocs.io/en/latest/)
+  - type: dropdown
+    id: pkg_docs_clarity
+    attributes:
+      label: "MEDfl-pkg documentation clarity"
+      description: "How clear was the documentation? Choose **Did not use** if you did not read it."
+      multiple: false
+      options:
+        - "1 - Very clear"
+        - "2 - Clear"
+        - "3 - Somewhat clear"
+        - "4 - Unclear"
+        - "5 - Very unclear"
+        - "Did not use"
+    validations:
+      required: true
+  - type: dropdown
+    id: pkg_docs_completeness
+    attributes:
+      label: "MEDfl-pkg documentation completeness (optional)"
+      description: "Did it have the information you needed?"
+      multiple: false
+      options:
+        - "Yes, everything I needed"
+        - "Mostly, with a few gaps"
+        - "No, important information was missing"
+    validations:
+      required: false
+  - type: textarea
+    id: pkg_docs_comments
+    attributes:
+      label: "MEDfl-pkg documentation comments and suggestions (optional)"
+      description: "What was missing, unclear, outdated or did not match the app? Include page links where possible."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ### Anything else?
+  - type: textarea
+    id: overall
+    attributes:
+      label: "Overall feedback"
+      description: "What would you keep, and what would you change first? Add any comments from your area of expertise."
